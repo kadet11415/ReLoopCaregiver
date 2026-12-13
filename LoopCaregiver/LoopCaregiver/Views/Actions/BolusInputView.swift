@@ -39,26 +39,26 @@ struct BolusInputView: View {
                     }
                     if let deviceDate = remoteDataSource.latestDeviceStatus?.timestamp, remoteDataSource.recommendedBolus != nil {
                         let interval = nowDate.timeIntervalSince(deviceDate)
-                        Text("WARNING: New treatments may have occurred since the last recommended bolus was calculated \(LocalizationUtils.presentableMinutesFormat(timeInterval: interval)) ago.")
+                        Text("ВНИМАНИЕ: Возможно, с момента расчета последней рекомендованной дозы были проведены новые расчеты \(LocalizationUtils.presentableMinutesFormat(timeInterval: interval)) назад.")
                             .font(.callout)
                             .foregroundColor(.red)
                             .padding()
                         Spacer()
                     }
-                    Button("Deliver") {
+                    Button("Отправить") {
                         deliverButtonTapped()
                     }
                     .buttonStyle(.borderedProminent)
                     .frame(maxWidth: .infinity)
                     .disabled(disableForm())
                     .padding()
-                    .alert("Are you sure?", isPresented: $isPresentingConfirm) {
-                        Button("Deliver") {
+                    .alert("Вы уверены?", isPresented: $isPresentingConfirm) {
+                        Button("Отправить") {
                             deliverConfirmationButtonTapped()
                         }
-                        Button("Cancel", role: .cancel) {}
+                        Button("Отмена", role: .cancel) {}
                     } message: {
-                        Text("Deliver \(bolusAmount) U of insulin to \(looperService.looper.name)?")
+                        Text("Отправить \(bolusAmount) Ед инсулина \(looperService.looper.name)?")
                     }
                 }
                 .disabled(submissionInProgress)
@@ -74,11 +74,11 @@ struct BolusInputView: View {
                     Button(action: {
                         self.showSheetView = false
                     }, label: {
-                        Text("Cancel")
+                        Text("Отмена")
                     })
                 }
             }
-            .navigationBarTitle(Text("Bolus"), displayMode: .inline)
+            .navigationBarTitle(Text("Болюс"), displayMode: .inline)
         }
     }
 
@@ -88,11 +88,11 @@ struct BolusInputView: View {
                 LabeledContent {
                     HStack {
                         Text(LocalizationUtils.presentableStringFromBolusAmount(recommendedBolus))
-                        Text("U")
+                        Text("Ед")
                             .frame(width: unitFrameWidth)
                     }
                 } label: {
-                    Text("Recommended Bolus")
+                    Text("Рекомендованный болюс")
                 }
             }
             LabeledContent {
@@ -110,11 +110,11 @@ struct BolusInputView: View {
                             bolusAmount = LocalizationUtils.presentableStringFromBolusAmount(recommendedBolus)
                         }
                     })
-                    Text("U")
+                    Text("Ед")
                         .frame(width: unitFrameWidth)
                 }
             } label: {
-                Text("Bolus")
+                Text("Болюс")
             }
         }
     }
@@ -134,10 +134,10 @@ struct BolusInputView: View {
     @MainActor
     private func deliverConfirmationButtonTapped() {
         Task {
-            let message = String(format: NSLocalizedString("Authenticate to Bolus", bundle: .main, comment: "The message displayed during a device authentication prompt for bolus specification"))
+            let message = String(format: NSLocalizedString("Авторизация для болюса", bundle: .main, comment: "The message displayed during a device authentication prompt for bolus specification"))
 
             guard await authenticationHandler(message) else {
-                errorText = "Authentication required"
+                errorText = "Требуется авторизация"
                 return
             }
 
@@ -212,15 +212,15 @@ enum BolusInputViewError: LocalizedError {
             return "Enter a valid bolus amount."
         case .exceedsMaxAllowed(let maxAllowed):
             let localizedAmount = LocalizationUtils.presentableStringFromBolusAmount(Double(maxAllowed))
-            return "Enter a bolus amount up to \(localizedAmount) U. The maximum can be increased in Caregiver Settings."
+            return "Введите допустимое количество инсулина до \(localizedAmount) единиц. Максимум может быть изменен в настройках Caregiver."
         }
     }
 
     func pluralizeHour(count: Int) -> String {
         if count > 1 {
-            return "hours"
+            return "часов"
         } else {
-            return "hour"
+            return "час"
         }
     }
 }

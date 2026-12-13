@@ -38,7 +38,7 @@ struct PresetRowView: View {
         HStack(spacing: 2) {
             Image(systemName: "timer")
                 .labelStyle(.titleAndIcon)
-                .accessibilityLabel(Text("duration"))
+                .accessibilityLabel(Text("длительность"))
             Text(preset.presentedHourAndMinutes)
         }.font(.caption)
     }

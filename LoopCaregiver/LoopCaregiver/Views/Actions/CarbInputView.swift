@@ -44,22 +44,22 @@ struct CarbInputView: View {
                             .foregroundColor(.critical)
                             .padding()
                     }
-                    Text("Carbs will be stored without accepting any recommended bolus. Storing carbs may increase automatic insulin delivery per your Loop Settings.")
+                    Text("Углеводы будут сохранены без болюса. Введение углеводов может увеличить количество автоболюсов в соответствии с Вашими настройками Loop.")
                         .padding()
-                    Button("Save without Bolusing") {
+                    Button("Сохранить без болюса") {
                         deliverButtonTapped()
                     }
                     .buttonStyle(.borderedProminent)
                     .frame(maxWidth: .infinity)
                     .disabled(disableForm())
                     .padding()
-                    .alert("Are you sure?", isPresented: $isPresentingConfirm) {
-                        Button("Save") {
+                    .alert("Вы уверены?", isPresented: $isPresentingConfirm) {
+                        Button("Сохранить") {
                             deliverConfirmationButtonTapped()
                         }
-                        Button("Cancel", role: .cancel) {}
+                        Button("Отмена", role: .cancel) {}
                     } message: {
-                        Text("Save \(carbInput)g of carbs for \(looperService.looper.name)?")
+                        Text("Сохранить \(carbInput)г углеводов для \(looperService.looper.name)?")
                     }
                 }
                 .disabled(submissionInProgress)
@@ -67,20 +67,20 @@ struct CarbInputView: View {
                     ProgressView()
                 }
             }
-            .navigationBarTitle(Text("Add Carb Entry"), displayMode: .inline)
+            .navigationBarTitle(Text("Добавить углеводов"), displayMode: .inline)
             .navigationBarItems(leading: Button(action: {
                 self.showSheetView = false
             }, label: {
-                Text("Cancel")
+                Text("Отмена")
             })
             )
             .sheet(isPresented: $showDatePickerSheet) {
                 VStack {
-                    Text("Consumption Date")
+                    Text("Дата")
                         .font(.headline)
                         .padding()
                     Form {
-                        DatePicker("Time", selection: $pickerConsumedDate, displayedComponents: [.hourAndMinute, .date])
+                        DatePicker("Время", selection: $pickerConsumedDate, displayedComponents: [.hourAndMinute, .date])
                             .datePickerStyle(.automatic)
                     }
                 }.presentationDetents([.fraction(1 / 4)])
@@ -102,11 +102,11 @@ struct CarbInputView: View {
                     .onAppear(perform: {
                         carbInputViewIsFocused = true
                     })
-                    Text("g")
+                    Text("г")
                         .frame(width: unitFrameWidth)
                 }
             } label: {
-                Text("Amount Consumed")
+                Text("Потребляемое количество")
             }
             
             LabeledContent {
@@ -138,7 +138,7 @@ struct CarbInputView: View {
                     }
                 }
             } label: {
-                Text("Time")
+                Text("Время")
             }
             
             // TODO: can we get absorption from Loop directly via .slow, .medium, .fast?
@@ -156,7 +156,7 @@ struct CarbInputView: View {
                         }
                         .frame(maxWidth: .infinity, alignment: .trailing)
                 } label: {
-                    Text("Food Type")
+                    Text("Тип пищи")
                 }
                 .frame(width: foodTypeWidth, height: 30, alignment: .trailing)
                 Spacer()
@@ -221,11 +221,11 @@ struct CarbInputView: View {
                     .multilineTextAlignment(.trailing)
                     .keyboardType(.decimalPad)
                     .focused($absorptionInputFieldIsFocused)
-                    Text("hr")
+                    Text("ч")
                         .frame(width: unitFrameWidth)
                 }
             } label: {
-                Text("Absorption Time")
+                Text("Время усвоения")
             }
         }
     }
@@ -244,10 +244,10 @@ struct CarbInputView: View {
     @MainActor
     private func deliverConfirmationButtonTapped() {
         Task {
-            let message = String(format: NSLocalizedString("Authenticate to Save Carbs", bundle: .main, comment: "The message displayed during a device authentication prompt for carb specification"))
+            let message = String(format: NSLocalizedString("Авторизация для сохранения углеводов", bundle: .main, comment: "The message displayed during a device authentication prompt for carb specification"))
             
             guard await authenticationHandler(message) else {
-                errorText = "Authentication required"
+                errorText = "Требуется авторизация"
                 return
             }
             
@@ -356,22 +356,22 @@ enum CarbInputViewError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidCarbAmount:
-            return "Enter a valid carb amount in grams."
+            return "Введите необходимое количество углеводов в граммах."
         case let .exceedsMaxAllowed(maxAllowed):
-            return "Enter a carb amount up to \(maxAllowed) g. The maximum can be increased in Caregiver Settings."
+            return "Введите углеводы до \(maxAllowed) г. Максимум может быть изменен в настройках Caregiver."
         case let .invalidAbsorptionTime(minAbsorptionTimeInHours, maxAbsorptionTimeInHours):
             let presentableMinAbsorptionInHours = LocalizationUtils.presentableStringFromHoursAmount(minAbsorptionTimeInHours)
             let presentableMaxAbsorptionInHours = LocalizationUtils.presentableStringFromHoursAmount(maxAbsorptionTimeInHours)
-            return "Enter an absorption time between \(presentableMinAbsorptionInHours) and \(presentableMaxAbsorptionInHours) hours"
+            return "Введите время усвоения между \(presentableMinAbsorptionInHours) и \(presentableMaxAbsorptionInHours) часов"
         case let .exceedsMaxPastHours(maxPastHours):
-            return "Time must be within the prior \(maxPastHours) \(pluralizeHour(count: maxPastHours))"
+            return "Время должно быть в пределах предыдущего \(maxPastHours) \(pluralizeHour(count: maxPastHours))"
         case let .exceedsMaxFutureHours(maxFutureHours):
-            return "Time must be within the next \(maxFutureHours) \(pluralizeHour(count: maxFutureHours))"
+            return "Время должно быть в пределах следующего \(maxFutureHours) \(pluralizeHour(count: maxFutureHours))"
         }
     }
     
     func pluralizeHour(count: Int) -> String {
-        return count > 1 ? "hours" : "hour"
+        return count > 1 ? "часов" : "час"
     }
 }
 

@@ -108,12 +108,12 @@ class OverrideViewModel: ObservableObject, Identifiable {
         
         var hoursPart: String?
         if hours > 0 {
-            hoursPart = "\(hours)h"
+            hoursPart = "\(hours)ч"
         }
         
         var minutesPart: String?
         if minutes > 0 {
-            minutesPart = "\(minutes)m"
+            minutesPart = "\(minutes)м"
         }
         
         return [hoursPart, minutesPart].compactMap({ $0 }).joined(separator: " ")
@@ -149,7 +149,7 @@ class OverrideViewModel: ObservableObject, Identifiable {
                     case emptyOverrides
                     
                     var errorDescription: String? {
-                        return "No Overrides Available"
+                        return "Нет доступных пресетов"
                     }
                 }
                 throw OverrideViewLoadError.emptyOverrides

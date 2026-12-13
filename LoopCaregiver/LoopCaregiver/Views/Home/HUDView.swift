@@ -48,8 +48,8 @@ struct HUDView: View {
             }
             if let recommendedBolus = nightscoutDataSource.recommendedBolus {
                 TitleSubtitleRowView(
-                    title: "Recommended Bolus",
-                    subtitle: LocalizationUtils.presentableStringFromBolusAmount(recommendedBolus) + " U"
+                    title: "Рекомендованный болюс",
+                    subtitle: LocalizationUtils.presentableStringFromBolusAmount(recommendedBolus) + " Ед"
                 )
             }
         }
@@ -67,7 +67,7 @@ struct HUDView: View {
             HStack {
                 Text(hudViewModel.selectedLooper.name)
                 Image(systemName: "person.crop.circle")
-                    .accessibilityLabel(Text("select looper"))
+                    .accessibilityLabel(Text("Выбрать лупера"))
             }
         }
         .popover(isPresented: $looperPopoverShowing) {
@@ -85,7 +85,7 @@ struct HUDView: View {
                         Button {
                             looperPopoverShowing = false
                         } label: {
-                            Text("Done")
+                            Text("Готово")
                         }
                     }
                 })

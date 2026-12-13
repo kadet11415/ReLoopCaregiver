@@ -20,7 +20,7 @@ struct CustomDatePicker: View {
             HStack(spacing: .zero) {
                 Picker(selection: $hourSelection, label: Text("")) {
                     ForEach(hours, id: \.self) { value in
-                        Text("\(value) hour")
+                        Text("\(value) час")
                             .tag(value)
                     }
                 }
@@ -28,7 +28,7 @@ struct CustomDatePicker: View {
 
                 Picker(selection: $minuteSelection, label: Text("")) {
                     ForEach(minutes, id: \.self) { value in
-                        Text("\(value) min")
+                        Text("\(value) мин")
                             .tag(value)
                     }
                     .frame(maxWidth: .infinity, alignment: .center)

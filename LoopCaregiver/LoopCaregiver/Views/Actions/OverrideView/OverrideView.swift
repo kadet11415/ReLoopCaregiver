@@ -42,7 +42,7 @@ struct OverrideView: View {
         HStack {
             switch viewModel.overrideListState {
             case .loading:
-                ProgressView("Loading Overrides...")
+                ProgressView("Загрузка пресетов...")
             case .loadingError(let error):
                 reloadButtonView(error: error)
             case .loadingComplete(let overrideState):
@@ -50,8 +50,8 @@ struct OverrideView: View {
                     Section {
                         HStack {
                             // Loading Pickers when there is a nil selection causes console warnings
-                            Picker("Overrides", selection: $viewModel.pickerSelectedRow) {
-                                Text("None").tag(nil as OverridePickerRowModel?)
+                            Picker("Пресеты", selection: $viewModel.pickerSelectedRow) {
+                                Text("Пусто").tag(nil as OverridePickerRowModel?)
                                 ForEach(overrideState.pickerRows(), id: \.self) { row in
                                     Text(row.presentableDescription()).tag(row as OverridePickerRowModel?)
                                         .fontWeight(row.isActive ? .heavy : .regular)
@@ -70,10 +70,10 @@ struct OverrideView: View {
 
     @ViewBuilder var durationContainerView: some View {
         Group {
-            Toggle("Enable Indefinitely", isOn: $viewModel.enableIndefinitely)
+            Toggle("Включить на неопределенное время", isOn: $viewModel.enableIndefinitely)
                 .disabled(!viewModel.indefiniteOverridesAllowed)
             if !viewModel.enableIndefinitely {
-                LabeledContent("Duration", value: viewModel.selectedHoursAndMinutesDescription)
+                LabeledContent("Длительность", value: viewModel.selectedHoursAndMinutesDescription)
                     .accessibilityAddTraits(.isButton)
                     .background(Color.white.opacity(0.0000001)) // support tap
                     .onTapGesture {
@@ -88,7 +88,7 @@ struct OverrideView: View {
                 }
             }
             if !viewModel.indefiniteOverridesAllowed {
-                Text("Overrides with default durations can't be set to indefinite.")
+                Text("Пресеты с фиксированной длительностью не могут быть бесконечными.")
                     .font(.footnote)
             }
         }
@@ -101,7 +101,7 @@ struct OverrideView: View {
                     .foregroundColor(.critical)
             }
             if viewModel.updatingProgressVisible {
-                ProgressView("Requesting...")
+                ProgressView("Запрашиваю...")
             }
         }
     }
@@ -128,7 +128,7 @@ struct OverrideView: View {
         Group {
             switch viewModel.actionButtonType {
             case .cancel:
-                    Button("End Override", role: .destructive) {
+                    Button("Выключить пресет", role: .destructive) {
                         Task {
                             await viewModel.cancelActiveOverrideButtonTapped()
                         }
@@ -137,7 +137,7 @@ struct OverrideView: View {
                     .disabled(!viewModel.actionButtonEnabled)
                     .frame(maxWidth: .infinity)
             case .update:
-                    Button("Start Override") {
+                    Button("Включить пресет") {
                         Task {
                             await viewModel.updateButtonTapped()
                         }
@@ -167,7 +167,7 @@ struct OverrideView: View {
                                 viewModel.experimentalEditPresetShowing = false
                                 viewModel.experimentalSelectedOverride = nil
                             }, label: {
-                                Text("Back")
+                                Text("Назад")
                             })
                         }
                         ToolbarItem(placement: .topBarTrailing) {
@@ -175,7 +175,7 @@ struct OverrideView: View {
                                 viewModel.experimentalEditPresetShowing = false
                                 viewModel.experimentalSelectedOverride = nil
                             }, label: {
-                                Text("Enable")
+                                Text("Включить")
                             })
                         }
                     }
@@ -194,7 +194,7 @@ struct OverrideView: View {
             case .loading:
                 HStack {
                     Spacer()
-                    ProgressView("Loading Overrides...")
+                    ProgressView("Загрузка пресетов...")
                     Spacer()
                 }
             case .loadingError(let error):
@@ -205,12 +205,12 @@ struct OverrideView: View {
                 }
             case .loadingComplete(let overrideState):
                 if let activeOverride = viewModel.activeOverride {
-                    Section("Active") {
+                    Section("Активно") {
                         experimentalPresetButtonRow(preset: activeOverride)
                     }
                 }
 
-                Section("Presets") {
+                Section("Пресеты") {
                     VStack(spacing: 10) {
                         ForEach(overrideState.presets) { preset in
                             experimentalPresetButtonRow(preset: preset)
@@ -306,7 +306,7 @@ class OverrideViewPreviewMock: OverrideViewDelegate {
         var errorDescription: String? {
             switch self {
             case .networkError:
-                return "Connect to the network"
+                return "Подключитесь к сети"
             }
         }
     }
@@ -326,12 +326,12 @@ extension TemporaryScheduleOverride: Identifiable {
 
         var hoursPart: String?
         if hours > 0 {
-            hoursPart = "\(hours)h"
+            hoursPart = "\(hours)ч"
         }
 
         var minutesPart: String?
         if minutes > 0 {
-            minutesPart = "\(minutes)m"
+            minutesPart = "\(minutes)м"
         }
 
         return [hoursPart, minutesPart].compactMap({ $0 }).joined(separator: " ")

@@ -84,11 +84,11 @@ struct HomeView: View {
                         Button(action: {
                             showOverrideView = false
                         }, label: {
-                            Text("Cancel")
+                            Text("Отмена")
                         })
                     }
                 }
-                .navigationBarTitle(Text("Custom Preset"), displayMode: .inline)
+                .navigationBarTitle(Text("Свой пресет"), displayMode: .inline)
             }
             .onAppear { CaregiverAnalytics.shared.recordOverrideScreen() }
         }

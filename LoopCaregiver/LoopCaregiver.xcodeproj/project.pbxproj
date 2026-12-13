@@ -7,8 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1F0000012FBA000100000001 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 1F0000002FBA000100000001 /* AppIcon.icon */; };
-		1F0000022FBA000100000001 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 1F0000002FBA000100000001 /* AppIcon.icon */; };
 		4D492955A138485368E2B7C6 /* UsageDataPrivacyPreferenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4B4F58CB39FBA2B3BB2ECD3 /* UsageDataPrivacyPreferenceView.swift */; };
 		53C1CDAB9C7870D2102A7818 /* Amplitude in Frameworks */ = {isa = PBXBuildFile; productRef = 4C5860D11752FD025F494399 /* Amplitude */; };
 		A90152942C321FF90067D123 /* PinchZoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90152932C321FF90067D123 /* PinchZoom.swift */; };
@@ -182,7 +180,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		1F0000002FBA000100000001 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		0A06DB512A6A6F9C3877D12C /* CaregiverAnalyticsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaregiverAnalyticsTests.swift; sourceTree = "<group>"; };
 		31662B31AFCE5DD7569F0C58 /* CaregiverAnalytics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaregiverAnalytics.swift; sourceTree = "<group>"; };
 		3D717B1629799E8A00B31B03 /* LoopCaregiver.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = LoopCaregiver.xcconfig; sourceTree = "<group>"; };
@@ -560,7 +557,6 @@
 			isa = PBXGroup;
 			children = (
 				A9C666392ADAD41700D3B5CA /* README.md */,
-				1F0000002FBA000100000001 /* AppIcon.icon */,
 				A9688E2D299730C500CDD4D6 /* LICENSE */,
 				A99BC5182AE56468006D52EF /* fastlane */,
 				A99BC5172AE5645B006D52EF /* .github */,
@@ -842,7 +838,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1F0000022FBA000100000001 /* AppIcon.icon in Resources */,
 				A9CFDD252AEBFF1400FA701B /* Preview Assets.xcassets in Resources */,
 				A9CFDD222AEBFF1400FA701B /* Assets.xcassets in Resources */,
 			);
@@ -860,7 +855,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1F0000012FBA000100000001 /* AppIcon.icon in Resources */,
 				A9EC1983291FEF950022D39F /* Preview Assets.xcassets in Resources */,
 				B63A43E02B2603DD004CFEAA /* BuildDetails.plist in Resources */,
 				A9EC1980291FEF950022D39F /* Assets.xcassets in Resources */,
@@ -1076,7 +1070,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = LoopCaregiverWidgetExtension/LoopCaregiverWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 1.3.8;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LoopCaregiverWidgetExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = LoopCaregiverWidget;
@@ -1107,7 +1101,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = LoopCaregiverWidgetExtension/LoopCaregiverWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 1.3.8;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LoopCaregiverWidgetExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = LoopCaregiverWidget;
@@ -1140,7 +1134,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = LoopCaregiverWatchApp/LoopCaregiverWatchApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 1.3.8;
 				DEVELOPMENT_ASSET_PATHS = "\"LoopCaregiverWatchApp/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -1177,7 +1171,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = LoopCaregiverWatchApp/LoopCaregiverWatchApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 1.3.8;
 				DEVELOPMENT_ASSET_PATHS = "\"LoopCaregiverWatchApp/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -1212,7 +1206,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = LoopCaregiverWatchAppExtension/LoopCaregiverWatchAppExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 1.3.8;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1247,7 +1241,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = LoopCaregiverWatchAppExtension/LoopCaregiverWatchAppExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 1.3.8;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1310,7 +1304,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "$(LOOP_DEVELOPMENT_TEAM)";
+				DEVELOPMENT_TEAM = T9ZBC2KN5U;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -1376,7 +1370,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "$(LOOP_DEVELOPMENT_TEAM)";
+				DEVELOPMENT_TEAM = T9ZBC2KN5U;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -1407,7 +1401,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = LoopCaregiver/LoopCaregiver.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 1.3.8;
 				DEVELOPMENT_ASSET_PATHS = "\"LoopCaregiver/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -1434,7 +1428,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = LoopCaregiver/LoopCaregiver.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 1.3.8;
 				DEVELOPMENT_ASSET_PATHS = "\"LoopCaregiver/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -1458,7 +1452,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = LoopCaregiverIntentExtension/LoopCaregiverIntentExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 1.3.8;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LoopCaregiverIntentExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = LoopCaregiverIntentExtension;
@@ -1487,7 +1481,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = LoopCaregiverIntentExtension/LoopCaregiverIntentExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 1.3.8;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LoopCaregiverIntentExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = LoopCaregiverIntentExtension;

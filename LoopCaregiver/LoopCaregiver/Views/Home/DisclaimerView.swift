@@ -20,13 +20,13 @@ struct DisclaimerView: View {
                         .font(.callout)
                 }
                 .scrollIndicators(.visible)
-                Button("Continue With Risks") {
+                Button("Продолжить, принимая риски") {
                     disclaimerAgreedTo()
                 }
                 .buttonStyle(.borderedProminent)
                 .frame(maxWidth: .infinity)
                 .padding()
-            }.navigationTitle("Warning!")
+            }.navigationTitle("Внимание!")
         }
     }
 }
@@ -41,14 +41,14 @@ class DisclaimerViewModel: ObservableObject {
 
     init() {
         self.lines = [
-            DisclaimerLine(value: "Loop Remote code, such as this Caregiver app, are highly experimental and may be subject to issues that could cause serious risks to one's health/life."),
-            DisclaimerLine(value: "The developers make no claims regarding its safety and do not recommend anyone use experimental code. You take full responsibility for running this code and do so at your own risk."),
-            DisclaimerLine(value: "The Loop community's forums should be closely monitored for app updates, if available."),
-            DisclaimerLine(value: "Bugs could cause information in the app to be incorrect or out-of-date."),
-            DisclaimerLine(value: "This app and Nightscout may not reflect all delivered treatments (i.e. Due to network delays or bugs). You must be aware of this to avoid delivering dangerous, duplicate treatments to Loop."),
-            DisclaimerLine(value: "The Nightscout QR code and API Key should be secured. Anyone with this information can remotely send treatments (bolus, carbs, etc)."),
-            DisclaimerLine(value: "The phone with Caregiver installed should have a locking mechanism. Anyone with access to the Caregiver app can remotely send treatments (bolus, carbs, etc). If a phone is lost or stolen, the QR code in Loop's Settings should be reset."),
-            DisclaimerLine(value: "There may be other risks not known or mentioned here.")
+            DisclaimerLine(value: "Код для удаленного управления, такой как это приложение для сиделок, является в высшей степени экспериментальным и может быть подвержен проблемам, которые могут привести к серьезным рискам для здоровья/жизни человека."),
+            DisclaimerLine(value: "Разработчики не заявляют о его безопасности и никому не рекомендуют использовать экспериментальный код. Вы несете полную ответственность за запуск этого кода и делаете это на свой страх и риск."),
+            DisclaimerLine(value: "Следует внимательно следить за обновлениями приложений на форумах сообщества Loop, если таковые имеются."),
+            DisclaimerLine(value: "Ошибки могут привести к тому, что информация в приложении будет неверной или устаревшей."),
+            DisclaimerLine(value: "Это приложение и Nightscout могут отображать не все предоставленные действия (например, из-за сетевых задержек или ошибок). Вы должны знать об этом, чтобы избежать предоставления опасных, дублирующих действий в Loop."),
+            DisclaimerLine(value: "QR-код Nightscout и ключ API должны быть защищены. Любой, у кого есть эта информация, может удаленно отправлять команды (болюсы, углеводы и т.д.)."),
+            DisclaimerLine(value: "Телефон, на котором установлен Caregiver, должен иметь механизм блокировки. Любой, у кого есть доступ к приложению Caregiver, может удаленно отправлять процедуры (болюсы, углеводы и т.д.). Если телефон потерян или украден, QR-код в настройках Loop следует сбросить."),
+            DisclaimerLine(value: "Могут существовать и другие риски, о которых здесь не известно и не упоминается.")
         ]
     }
 }

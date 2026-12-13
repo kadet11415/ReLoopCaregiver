@@ -23,39 +23,39 @@ struct WatchSettingsView: View {
     var body: some View {
         VStack {
             Form {
-                Picker("Looper", selection: $selectedLooper) {
+                Picker("Лупер", selection: $selectedLooper) {
                     ForEach(accountService.loopers) { looper in
                         Text(looper.name).tag(looper as Looper?)
                     }
                 }
-                Picker("Glucose", selection: $glucosePreference, content: {
+                Picker("Глюкоза", selection: $glucosePreference, content: {
                     ForEach(GlucoseUnitPrefererence.allCases, id: \.self, content: { item in
                         Text(item.presentableDescription).tag(item)
                     })
                 })
-                Toggle("Show Prediction", isOn: $settings.timelinePredictionEnabled)
-                Section("Phone Connectivity") {
-                    LabeledContent("Session Supported", value: connectivityManager.sessionsSupported() ? "YES" : "NO")
-                    LabeledContent("Session Activated", value: connectivityManager.activated ? "YES" : "NO")
-                    LabeledContent("Companion App Inst", value: connectivityManager.isCounterpartAppInstalled() ? "YES" : "NO")
-                    LabeledContent("Phone Reachable", value: connectivityManager.isReachable() ? "YES" : "NO")
-                    LabeledContent("Network", value: settingsViewModel.networkAvailable ? "YES" : "NO")
+                Toggle("Показывать предсказания", isOn: $settings.timelinePredictionEnabled)
+                Section("Подключение телефона") {
+                    LabeledContent("Сессия поддерживается", value: connectivityManager.sessionsSupported() ? "ДА" : "НЕТ")
+                    LabeledContent("Сессия активна", value: connectivityManager.activated ? "ДА" : "НЕТ")
+                    LabeledContent("Приложение установлено", value: connectivityManager.isCounterpartAppInstalled() ? "ДА" : "НЕТ")
+                    LabeledContent("Телефон доступен", value: connectivityManager.isReachable() ? "ДА" : "НЕТ")
+                    LabeledContent("Сеть", value: settingsViewModel.networkAvailable ? "ДА" : "НЕТ")
                 }
-                Section("Widgets") {
+                Section("Виджеты") {
                     Button(action: {
                         WidgetCenter.shared.invalidateConfigurationRecommendations()
                     }, label: {
-                        Text("Invalidate Recommendations")
+                        Text("Старые рекомендации")
                     })
                     Button(action: {
                         WidgetCenter.shared.reloadAllTimelines()
                     }, label: {
-                        Text("Reload Timeline")
+                        Text("Обновить график")
                     })
                 }
             }
         }
-        .navigationTitle("Settings")
+        .navigationTitle("Настройки")
         .onAppear {
             self.glucosePreference = settings.glucosePreference
         }
@@ -74,7 +74,7 @@ struct WatchSettingsView: View {
                 do {
                     try accountService.updateActiveLoopUser(newValue)
                 } catch {
-                    print("Error updating looper: \(error)")
+                    print("Ошибка при обновлении данных лупера: \(error)")
                 }
             }
         }

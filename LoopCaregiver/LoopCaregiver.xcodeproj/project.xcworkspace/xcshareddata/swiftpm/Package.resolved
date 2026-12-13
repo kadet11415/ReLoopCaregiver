@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/mattrubin/Base32.git",
       "state" : {
-        "branch" : "1.1.2+spm",
-        "revision" : "d185e44c8b355d34d5c6c6ad502c60cba4599f69"
+        "revision" : "6389546e8e9a34a9d9db452726900383f3e4ac57",
+        "version" : "1.2.0"
       }
     },
     {
@@ -16,6 +16,15 @@
       "state" : {
         "revision" : "c7859712034a08bb5a018fbe8751c1f1edc4b248",
         "version" : "2.2.1"
+      }
+    },
+    {
+      "identity" : "loopkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/LoopKit/LoopKit.git",
+      "state" : {
+        "branch" : "dev",
+        "revision" : "24048713f530afc643c5d58a4350a768795f92aa"
       }
     },
     {
@@ -32,7 +41,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/mattrubin/OneTimePassword.git",
       "state" : {
-        "revision" : "8e4022f2852d77240d0a17482cbfe325354aac70"
+        "branch" : "develop",
+        "revision" : "d78a48c5a5ed675877ff0b8e2df0d2e3f87cae24"
       }
     },
     {

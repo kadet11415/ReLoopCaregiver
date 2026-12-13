@@ -26,7 +26,7 @@ struct PresetEditView: View {
                         .font(.caption)
                 }
             }
-            Toggle("Enable Indefinitely", isOn: $viewModel.enableIndefinitely)
+            Toggle("Включить на неопределенное время", isOn: $viewModel.enableIndefinitely)
             if !viewModel.enableIndefinitely {
                 CustomDatePicker(
                     hourSelection: $viewModel.durationHourSelection,

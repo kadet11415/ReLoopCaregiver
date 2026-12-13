@@ -74,11 +74,11 @@ struct SettingsView: View {
                     Button(action: {
                         self.showSheetView = false
                     }, label: {
-                        Text("Done").bold()
+                        Text("Готово").bold()
                     })
                 }
             }
-            .navigationBarTitle(Text("Settings"), displayMode: .inline)
+            .navigationBarTitle(Text("Настройки"), displayMode: .inline)
             .navigationDestination(
                 for: String.self
             ) { _ in
@@ -93,9 +93,9 @@ struct SettingsView: View {
                 settings.glucosePreference = glucosePreference
             }
         })
-        .confirmationDialog("Are you sure?",
+        .confirmationDialog("Вы уверены?",
                             isPresented: $isPresentingConfirm) {
-            Button("Remove \(looperService.looper.name)?", role: .destructive) {
+            Button("Удалить \(looperService.looper.name)?", role: .destructive) {
                 do {
                     try accountService.removeLooper(looperService.looper)
                     if !path.isEmpty {
@@ -103,10 +103,10 @@ struct SettingsView: View {
                     }
                 } catch {
                     // TODO: Show errors here
-                    print("Error removing loop user")
+                    print("Ошибка удаления пользователя loop")
                 }
             }
-            Button("Cancel", role: .cancel) {}
+            Button("Отменить", role: .cancel) {}
         }
     }
 
@@ -117,7 +117,7 @@ struct SettingsView: View {
                     Image(systemName: "plus")
                         .foregroundColor(.green)
                         .accessibilityLabel(Text("Add New Looper"))
-                    Text("Add New Looper")
+                    Text("Добавить нового лупера")
                 }
             }
         }
@@ -125,7 +125,7 @@ struct SettingsView: View {
 
     var looperSection: some View {
         Section {
-            Picker("Looper", selection: $settingsViewModel.selectedLooper) {
+            Picker("Лупер", selection: $settingsViewModel.selectedLooper) {
                 ForEach(settingsViewModel.loopers()) { looper in
                     Text(looper.name).tag(looper)
                 }
@@ -146,7 +146,7 @@ struct SettingsView: View {
             } label: {
                 HStack {
                     Spacer()
-                    Text("Remove")
+                    Text("Удалить")
                     Spacer()
                 }
             }
@@ -163,7 +163,7 @@ struct SettingsView: View {
 
     var deliveryLimitsSection: some View {
         Section {
-            LabeledContent("Max Carbs", value: String(settings.maxCarbAmount) + " g")
+            LabeledContent("Max углеводов", value: String(settings.maxCarbAmount) + " г")
                 .background(Color.white.opacity(0.0000001)) // support tap
                 .accessibilityAddTraits(.isButton)
                 .onTapGesture {
@@ -181,7 +181,7 @@ struct SettingsView: View {
                 }
                 .pickerStyle(.wheel)
             }
-            LabeledContent("Max Bolus", value: String(settings.maxBolusAmount) + " U")
+            LabeledContent("Max Болюс", value: String(settings.maxBolusAmount) + " Ед")
                 .background(Color.white.opacity(0.0000001)) // support tap
                 .accessibilityAddTraits(.isButton)
                 .onTapGesture {
@@ -199,46 +199,46 @@ struct SettingsView: View {
                 }
                 .pickerStyle(.wheel)
             }
-            Text("Delivery limits only apply to this app. These do not change Loop or Nightscout settings.")
+            Text("Пределы подачи применяются только в этом приложении. Это не изменит настроек в Loop или в Nightscout.")
                 .font(.footnote)
         } header: {
-            SectionHeader(label: "Delivery Limits")
+            SectionHeader(label: "Пределы подачи")
         }
     }
 
     var unitsSection: some View {
         Section {
-            Picker("Glucose", selection: $glucosePreference, content: {
+            Picker("Глюкоза", selection: $glucosePreference, content: {
                 ForEach(GlucoseUnitPrefererence.allCases, id: \.self, content: { item in
                     Text(item.presentableDescription).tag(item)
                 })
             })
         } header: {
-            SectionHeader(label: "Units")
+            SectionHeader(label: "Единицы")
         }
     }
 
     var timelineSection: some View {
         Section {
-            Toggle("Show Prediction", isOn: $settings.timelinePredictionEnabled)
+            Toggle("Показать предсказания", isOn: $settings.timelinePredictionEnabled)
         }  header: {
-            SectionHeader(label: "Timeline")
+            SectionHeader(label: "График")
         }
     }
     
     @ViewBuilder var watchSection: some View {
         Section {
-            Button("Setup Watch") {
+            Button("Настроить часы") {
                 do {
                     try activateLoopersOnWatch()
                 } catch {
-                    print("Error activating Loopers on watch: \(error)")
+                    print("Ошибка активации лупера на часах: \(error)")
                 }
             }
 
-            Text("Setup will transfer all Loopers to Caregiver on your Apple Watch.")
+            Text("Настройка отправит данные всех луперов на Ваши часы.")
                 .font(.footnote)
-            LabeledContent("Watch App Open", value: watchService.isReachable() ? "YES" : "NO")
+            LabeledContent("Приложение на часах открыто", value: watchService.isReachable() ? "ДА" : "НЕТ")
         } header: {
             SectionHeader(label: "Apple Watch")
         }
@@ -259,43 +259,43 @@ struct SettingsView: View {
     @ViewBuilder var experimentalSection: some View {
         if settings.experimentalFeaturesUnlocked || settings.remoteCommands2Enabled {
             Section {
-                Toggle("Remote Commands 2", isOn: $settings.remoteCommands2Enabled)
-                Text("Remote commands 2 requires a special Nightscout deploy and Loop version. This will enable command status and other features. See Zulip #caregiver for details")
+                Toggle("Удаленные команды 2.0", isOn: $settings.remoteCommands2Enabled)
+                Text("Удаленные команды 2.0 требуют специальную версию Nightscout и Loop. Они могут включать другие команды. Читайте в Zulip #caregiver для справки")
                     .font(.footnote)
             } header: {
-                SectionHeader(label: "Remote Commands")
+                SectionHeader(label: "Удаленные команды")
             }
             Section {
                 LabeledContent("User ID", value: accountService.selectedLooper?.id ?? "")
                 Button(action: {
                     WidgetCenter.shared.invalidateConfigurationRecommendations()
                 }, label: {
-                    Text("Invalidate Recommendations")
+                    Text("Аннулировать рекомендации")
                 })
                 Button(action: {
                     WidgetCenter.shared.reloadAllTimelines()
                 }, label: {
-                    Text("Reload Timeline")
+                    Text("Перезагрузить график")
                 })
-                Toggle("Demo Mode", isOn: $settings.demoModeEnabled)
-                Text("Demo mode hides sensitive data for Caregiver presentations.")
+                Toggle("Demo режим", isOn: $settings.demoModeEnabled)
+                Text("Demo режим скрывает личные данные.")
                     .font(.footnote)
-                Button("Copy Deep Link") {
+                Button("Копировать полную ссылку") {
                     UIPasteboard.general.string = addLooperDeepLink
                 }
-                Text("WARNING: A deep link should NEVER be shared as it holds your Looper's secrets which will allow remote bolusing/carbs. Tapping the above row will copy the deep link to your clipboard. You can paste the link to the Safari URL field on another phone. It will open Caregiver, if installed, and add your Looper like you went through the setup process. This is useful if you have a phone without a camera for scanning the QR code.")
+                Text("ВНИМАНИЕ: Полную ссылку никогда не следует разглашать, поскольку в ней хранятся пароли вашего лупера, которые позволят удаленно добавлять болюсы/углеводы. Нажав на строку выше, вы скопируете ссылку в буфер обмена. Вы можете вставить ссылку в поле URL Safari на другом телефоне. Он откроет Caregiver, если он установлен, и добавит вашего лупера, как если бы вы проходили процесс настройки. Это полезно, если у вас телефон без камеры для сканирования QR-кода.")
                     .font(.footnote)
             } header: {
-                SectionHeader(label: "Diagnostics")
+                SectionHeader(label: "Диагностика")
             }
         } else {
             Section {
-                Text("Disabled                             ")
+                Text("Выключено                             ")
                     .simultaneousGesture(LongPressGesture(minimumDuration: 5.0).onEnded { _ in
                         settings.experimentalFeaturesUnlocked = true
                     })
             } header: {
-                SectionHeader(label: "Diagnostics")
+                SectionHeader(label: "Диагностика")
             }
         }
     }
@@ -329,12 +329,12 @@ struct SettingsView: View {
                         CommandStatusView(command: command)
                     })
                 }  header: {
-                    SectionHeader(label: "Recent Remote Commands")
+                    SectionHeader(label: "Последние удаленные команды")
                 }
             }
             if settings.remoteCommands2Enabled {
-                Section("Remote Special Actions") {
-                    Button("Autobolus Activate") {
+                Section("Специальные удаленные команды") {
+                    Button("Включить автоболюсы") {
                         Task {
                             do {
                                 try await looperService.remoteDataSource.activateAutobolus(activate: true)
@@ -344,7 +344,7 @@ struct SettingsView: View {
                             }
                         }
                     }
-                    Button("Autobolus Deactivate") {
+                    Button("Выключить автоболюсы") {
                         Task {
                             do {
                                 try await looperService.remoteDataSource.activateAutobolus(activate: false)
@@ -354,7 +354,7 @@ struct SettingsView: View {
                             }
                         }
                     }
-                    Button("Closed Loop Activate") {
+                    Button("Включить замкнутый цикл") {
                         Task {
                             do {
                                 try await looperService.remoteDataSource.activateClosedLoop(activate: true)
@@ -364,7 +364,7 @@ struct SettingsView: View {
                             }
                         }
                     }
-                    Button("Closed Loop Deactivate") {
+                    Button("Выключть замкнутый цикл") {
                         Task {
                             do {
                                 try await looperService.remoteDataSource.activateClosedLoop(activate: false)
@@ -374,14 +374,14 @@ struct SettingsView: View {
                             }
                         }
                     }
-                    Button("Reload") {
+                    Button("Перезагрузить") {
                         Task {
                             await looperService.remoteDataSource.updateData()
                         }
                     }
-                    Button("Delete All Commands", role: .destructive) {
+                    Button("Удалить все команды", role: .destructive) {
                         deleteAllCommandsShowing = true
-                    }.alert("Are you sure you want to delete all commands?", isPresented: $deleteAllCommandsShowing) {
+                    }.alert("Вы уверены, что хотите удалить все команды?", isPresented: $deleteAllCommandsShowing) {
                         Button("Delete", role: .destructive) {
                             Task {
                                 do {

@@ -45,7 +45,6 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A9CFDD1A2AEBFF1200FA701B"
             BuildableName = "LoopCaregiverWatchApp.app"
-            BlueprintName = "LoopCaregiverWatchApp"
             ReferencedContainer = "container:LoopCaregiver.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -62,7 +61,6 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A9CFDD1A2AEBFF1200FA701B"
             BuildableName = "LoopCaregiverWatchApp.app"
-            BlueprintName = "LoopCaregiverWatchApp"
             ReferencedContainer = "container:LoopCaregiver.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

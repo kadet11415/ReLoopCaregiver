@@ -27,10 +27,10 @@ struct LooperSetupView: View {
         VStack {
             inputFormView
             if authenticating {
-                ProgressView("Checking credentials...")
+                ProgressView("Проверка данных...")
             }
             Spacer()
-            Button("Add Looper") {
+            Button("Добавить лупера") {
                 self.save()
             }
             .buttonStyle(.borderedProminent)
@@ -44,7 +44,7 @@ struct LooperSetupView: View {
         .sheet(isPresented: $isShowingScanner) {
             CodeScannerView(codeTypes: [.qr], simulatedData: simulatedOTP(), completion: handleScan)
         }
-        .navigationTitle("Add Looper")
+        .navigationTitle("Добавление лупера")
         .onAppear(perform: {
             if let simCredentials = accountService.simulatorCredentials() {
                 nightscoutURLFieldText = simCredentials.url.absoluteString
@@ -59,11 +59,11 @@ struct LooperSetupView: View {
         Form {
             Section {
                 VStack {
-                    Text("Name")
+                    Text("Имя")
                         .font(.headline)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     TextField(
-                        "Required",
+                        "Требуется",
                         text: $nameFieldText, onCommit: {
                                 self.save()
                         })
@@ -75,7 +75,7 @@ struct LooperSetupView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     TextField(
-                        "Required",
+                        "Требуется",
                         text: $nightscoutURLFieldText, onCommit: {
                                 self.save()
                         })
@@ -87,7 +87,7 @@ struct LooperSetupView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     TextField(
-                        "Required",
+                        "Требуется",
                         text: $apiSecretFieldText
                     ) {
                         self.save()
@@ -99,7 +99,7 @@ struct LooperSetupView: View {
                     Button {
                         isShowingScanner = true
                     } label: {
-                        Text("Scan QR")
+                        Text("Сканировать QR-код")
                     }
                     .buttonStyle(.borderedProminent)
                     .frame(maxWidth: .infinity)
@@ -152,7 +152,7 @@ struct LooperSetupView: View {
         case .failure(let error):
             // TODO: Show error message
             errorText = "\(error.localizedDescription)"
-            print("Scanning failed: \(error.localizedDescription)")
+            print("Сканирование не удалось: \(error.localizedDescription)")
         }
     }
 
@@ -180,20 +180,20 @@ struct LooperSetupView: View {
 
     func save(nightscoutURLText: String?, name: String?, apiSecret: String?, otpURL: String?) async throws {
         guard let name, !name.isEmpty else {
-            throw AccountViewModelError.genericError(message: "Must enter Looper Name")
+            throw AccountViewModelError.genericError(message: "Должно быть введено имя лупера")
         }
 
         guard let nightscoutURLString = nightscoutURLText?.trimmingCharacters(in: CharacterSet(charactersIn: "/")),
                 let nightscoutURL = URL(string: nightscoutURLString) else {
-            throw AccountViewModelError.genericError(message: "Must enter valid Nightscout URL")
+            throw AccountViewModelError.genericError(message: "Должен быть введен действующий Nightscout URL")
         }
 
         guard let apiSecret = apiSecret?.trimmingCharacters(in: .whitespacesAndNewlines), !apiSecret.isEmpty else {
-            throw AccountViewModelError.genericError(message: "Must enter API Secret")
+            throw AccountViewModelError.genericError(message: "Должен быть введен ключ API Secret")
         }
 
         guard let otpURL, !otpURL.isEmpty else {
-            throw AccountViewModelError.genericError(message: "Must enter OTP URL")
+            throw AccountViewModelError.genericError(message: "Должен быть введен OTP URL")
         }
 
         let looper = Looper(
